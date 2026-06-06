@@ -8,6 +8,8 @@ export type Action =
   | 'image'
   | 'timeline'
   | 'theme'
+  | 'ai'
+  | 'kb'
 export const actionState = atom<Action | undefined>({
   key: 'action',
   default: undefined,

@@ -33,6 +33,7 @@ import { BookTab, reader, useReaderSnapshot } from '../models'
 import { isTouchScreen } from '../platform'
 import { updateCustomStyle } from '../styles'
 
+import { AIAssistant } from './AIAssistant'
 import {
   getClickedAnnotation,
   setClickedAnnotation,
@@ -45,6 +46,15 @@ import * as pages from './pages'
 
 function handleKeyDown(tab?: BookTab) {
   return (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement
+    if (
+      target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.isContentEditable
+    ) {
+      return
+    }
+
     try {
       switch (e.code) {
         case 'ArrowLeft':
@@ -413,6 +423,7 @@ function BookPane({ tab, onMouseDown }: BookPaneProps) {
         />
         <TextSelectionMenu tab={tab} />
         <Annotations tab={tab} />
+        <AIAssistant tab={tab} />
       </div>
       <ReaderPaneFooter tab={tab} />
     </div>
