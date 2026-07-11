@@ -2,6 +2,7 @@ const localeMap = {
   'en-US': 'English',
   'zh-CN': '简体中文',
   'ja-JP': '日本語',
+  'ko-KR': '한국어',
 }
 
 const locales = Object.keys(localeMap)
