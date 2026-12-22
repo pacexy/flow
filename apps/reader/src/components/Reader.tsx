@@ -43,22 +43,42 @@ import { TextSelectionMenu } from './TextSelectionMenu'
 import { DropZone, SplitView, useDndContext, useSplitViewItem } from './base'
 import * as pages from './pages'
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!target || typeof target !== 'object') return false
+  const el = target as HTMLElement
+  const tag = el.tagName?.toUpperCase()
+  return (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    Boolean(el.isContentEditable)
+  )
+}
+
 function handleKeyDown(tab?: BookTab) {
   return (e: KeyboardEvent) => {
+    if (!tab || e.defaultPrevented || e.isComposing) return
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    if (isEditableTarget(e.target)) return
+
     try {
       switch (e.code) {
         case 'ArrowLeft':
         case 'ArrowUp':
-          tab?.prev()
+          e.preventDefault()
+          tab.prev()
           break
         case 'ArrowRight':
         case 'ArrowDown':
-          tab?.next()
+          e.preventDefault()
+          tab.next()
           break
         case 'Space':
-          e.shiftKey ? tab?.prev() : tab?.next()
+          e.preventDefault()
+          e.shiftKey ? tab.prev() : tab.next()
+          break
       }
-    } catch (error) {
+    } catch {
       // ignore `rendition is undefined` error
     }
   }
